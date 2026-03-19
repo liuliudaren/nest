@@ -15,10 +15,11 @@ export function addUser(data: User) {
   });
 }
 
-export function getAllUser() {
+export function getAllUser(params?: any) {
   return request({
     url: "/user/getAllList",
     method: "get",
+    params,
   });
 }
 
@@ -26,6 +27,21 @@ export function testItem(data: User) {
   return request({
     url: "/item",
     method: "post",
+    data,
+  });
+}
+
+export function deleteUser(id: number) {
+  return request({
+    url: `/user/remove/${id}`,
+    method: "delete",
+  });
+}
+
+export function updateUser(id: number, data: User) {
+  return request({
+    url: `/user/${id}`,
+    method: "patch",
     data,
   });
 }

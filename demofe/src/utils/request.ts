@@ -43,6 +43,8 @@ service.interceptors.response.use(
       const message = error.response?.data?.message || "请先登录";
       console.error(message);
       removeToken();
+      // 跳转到登录页面
+      // window.location.href = "/login";
     }
     return Promise.reject(error);
   },
